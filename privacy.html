@@ -61,7 +61,7 @@
         </nav>
 
         <article class="prose">
-          <p><strong>Last updated:</strong> 2 November 2026.</p>
+          <p><strong>Last updated:</strong> 17 December 2026.</p>
           <div class="notice">
             <p>Nothing is sent before the user answers the first-run diagnostics prompt. <strong>Don't Share</strong> is the default choice.</p>
           </div>
@@ -87,9 +87,9 @@
             <li>launch and running-heartbeat records; and</li>
             <li>crash and error fingerprints, without messages or stack traces.</li>
           </ul>
-          <p>Starting with version 1.3, reports do not contain an installation or user identifier, location, uptime, active-day count or linked-alias count. Version 1.2 and earlier may still send a random installation ID and usage counts; since 10 November 2026, the diagnostics service discards those fields and does not store location for USBAlias. Older records created before that change are retained under the retention periods below.</p>
-          <p>These records go to the developer's self-hosted service at <code>https://updates.reabow.co/telemetry/</code>. They are used to understand whether the app is installed and running and to group reliability failures. Usage records are retained for 90 days and crash records for 30 days.</p>
-          <p>USBAlias does not sell the data, use it for advertising, track across apps or websites, or link it to an account. Turning sharing off stops future reports and deletes queued reports. Version 1.3 also removes the earlier random installation ID from the Mac.</p>
+          <p>Starting with version 1.3, reports omit an installation ID and location. Uptime and active-day fields contain fixed zero values, not measured counts; no linked-alias count is sent. Version 1.2 and earlier may send an installation ID and usage counts. When older-format reports are accepted, the service may also add coarse country or region. Historical records and backups may still contain this information.</p>
+          <p>The app attempts to send reports to its configured diagnostics service, by default <code>https://updates.reabow.co/telemetry/</code>. They are used to understand whether the app is installed and running and to group reliability failures. Automatic deletion on the collector is currently disabled, so usage records may be kept longer than the previously stated 90 days and crash records longer than the previously stated 30 days. Network and service providers may retain connection logs; their retention periods have not been verified.</p>
+          <p>USBAlias does not sell the data, use it for advertising, track across apps or websites, or link it to an account. Turning sharing off stops subsequent reporting and clears pending reports on the Mac; a report already sent may still be received. It does not delete reports already received or copies in backups. Version 1.3 also removes the earlier random installation ID from the Mac.</p>
 
           <h2 id="never-collected">What diagnostics never include</h2>
           <ul>
