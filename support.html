@@ -8,6 +8,8 @@
   <link rel="canonical" href="https://usbalias.com/support.html">
   <link rel="icon" href="assets/usbalias-icon.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/troubleshoot.css">
+  <script src="assets/troubleshoot.js" defer></script>
   <meta name="theme-color" content="#071c27">
   <meta property="og:title" content="USBAlias support">
   <meta property="og:description" content="Setup, troubleshooting and privacy help for USBAlias on macOS.">
@@ -51,7 +53,10 @@
       <div class="site-shell document-layout">
         <nav class="document-nav" aria-label="Support page contents">
           <p>On this page</p>
+          <a href="#troubleshoot">Find a fix</a>
           <a href="#getting-started">Getting started</a>
+          <a href="#setup">Guided setup · 1.5.1</a>
+          <a href="#health">Health · 1.5.1</a>
           <a href="#aliases-folder">Aliases folder</a>
           <a href="#alerts">Sounds and alerts</a>
           <a href="#common-fixes">Common fixes</a>
@@ -65,6 +70,34 @@
             <p><strong>USBAlias requires macOS 26.5 or later.</strong> It runs as a menu bar utility. Open Settings from the menu bar icon or press <code>Command-,</code>.</p>
           </div>
 
+          <h2 id="troubleshoot">Find a fix</h2>
+          <p>To check your installed version, select USBAlias in the Applications folder in Finder and press <strong>⌘I</strong>.</p>
+          <div id="fix-guide" hidden>
+            <div class="fix-choices">
+              <label>App version
+                <select id="fix-version">
+                  <option value="">Choose a version</option>
+                  <option value="1.4">1.4</option>
+                  <option value="1.5">1.5</option>
+                  <option value="1.5.1">1.5.1</option>
+                </select>
+              </label>
+              <label>What’s happening?
+                <select id="fix-topic">
+                  <option value="missing">Device missing</option>
+                  <option value="alias">Alias stops working</option>
+                  <option value="folder">Folder unavailable</option>
+                  <option value="banners">No banners</option>
+                  <option value="sound">No chime</option>
+                  <option value="port">No port arrow</option>
+                </select>
+              </label>
+            </div>
+            <p class="fix-note">Your choices stay on this page. The guide never reads your devices or saves your answers.</p>
+            <div id="fix-result" role="status" aria-atomic="true"></div>
+          </div>
+          <p>You can also browse <a href="#common-fixes">common fixes</a> or <a href="#contact">contact support</a>.</p>
+
           <h2 id="getting-started">Getting started</h2>
           <ol>
             <li>Connect the USB serial device you want to name.</li>
@@ -75,8 +108,38 @@
           </ol>
           <p>For two identical boards, match on serial number. Product and manufacturer matching is useful when any board of a particular model should share one alias.</p>
 
+          <h2 id="setup">Guided setup · 1.5.1</h2>
+          <p>Open <strong>Settings → General → Take the Tour Again</strong>. Choose any of the five steps or press <strong>⌘1</strong> through <strong>⌘5</strong>. Your changes save as you go, including when you skip the rest of the tour.</p>
+          <ol>
+            <li><strong>Basics</strong> lets you show the USB count and choose whether to launch at login.</li>
+            <li><strong>Aliases</strong> lets you choose a folder for new rules. No board handy? Enter its product name in Add Rule or come back later.</li>
+            <li><strong>Alerts</strong> separates banners, sounds and device filters. You can leave notification permission off and still hear chimes.</li>
+            <li><strong>Ports</strong> lets you choose pop-up events now and calibrate a socket with a connected device later.</li>
+            <li><strong>Review</strong> shows your choices and the macOS notification status. Choose Edit to revisit a setting or Done to finish.</li>
+          </ol>
+
+          <section aria-labelledby="health">
+            <h2 id="health">Settings → Health · 1.5.1</h2>
+            <p>Choose <strong>Check Again</strong> for a fresh snapshot. If a monitor is unavailable, open <strong>Detected Devices</strong> and choose <strong>Retry USB Monitoring</strong> or <strong>Retry Serial Monitoring</strong>.</p>
+            <h3>Check whether a board provides a serial port</h3>
+            <ol>
+              <li>Choose <strong>Test Connection…</strong> before you plug in an idle spare USB device with no storage. Leave drives, hubs and equipment in use connected. The check opens no ports. Your usual rules and alerts still apply.</li>
+              <li>Connect the spare device. Compare <strong>Added</strong> for <strong>USB entries</strong> and <strong>Serial ports</strong>. Look for <strong>USB and serial matched</strong> to confirm the new port belongs to a newly connected USB device.</li>
+              <li>If only USB appears, check whether the board supports serial mode and needs a driver. If neither count changes, try a known data cable directly on the Mac. Choose <strong>Start Over</strong> to take a new starting count or <strong>Done</strong> to return to Health.</li>
+            </ol>
+            <h3>Restore a link or check a missing banner</h3>
+            <ul>
+              <li><strong>Alias missing</strong> — Open <strong>Rules</strong> beside Alias rules. Check that the rule is enabled and matches your board.</li>
+              <li><strong>Folder unavailable</strong> — Reconnect the original drive if needed. In <strong>General → Aliases</strong>, choose <strong>Restore Access…</strong> beside the affected path if listed. Select the same saved folder. Your rules and default folder stay in place.</li>
+              <li><strong>No banner</strong> — Open <strong>General → Notifications</strong>. Turn on notifications and allow them in macOS. Once both are enabled, choose <strong>Send Test</strong>. For quiet delivery, look in Notification Center. Check Focus and the alert style in System Settings if you expected a banner.</li>
+            </ul>
+            <h3>Find an event or share a report</h3>
+            <p>Choose <strong>Open Log</strong> and search for your board or path in <strong>Filter log messages</strong>. Choose <strong>Warnings &amp; errors</strong> to narrow the results. <strong>Reset</strong> removes the filters and keeps the entries.</p>
+            <p>Logs can include device names and paths. For support, choose <strong>Preview Report…</strong> in Health to review the build, counts and settings. <strong>Copy Report</strong> puts that text on your clipboard. The report leaves out names, identifiers, paths and logs. Nothing is sent automatically.</p>
+          </section>
+
           <h2 id="aliases-folder">Where aliases are stored</h2>
-          <p>Open <strong>Settings → General → Aliases</strong> and select <strong>Choose Folder…</strong> to set the default for new rules. Existing rules keep their own locations. To restore access to a folder, choose the same folder again.</p>
+          <p>Open <strong>Settings → General → Aliases</strong> and select <strong>Choose Folder…</strong> to set the default for new rules. Existing rules keep their own locations. In 1.4 and 1.5, choose the same folder again to restore access. In 1.5.1, use <a href="#health">Restore Access…</a> beside the affected path if listed.</p>
           <p>If an older script uses a <code>/tmp/</code> path, see <a href="#legacy-links">how to keep that path</a>.</p>
 
           <h2 id="alerts">Sounds and alerts</h2>

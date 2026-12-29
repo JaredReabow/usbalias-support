@@ -1,0 +1,32 @@
+/* Native selects remain usable with the keyboard and system zoom. */
+#fix-guide {
+  margin: 22px 0 16px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.fix-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 16px;
+}
+.fix-choices label { font-weight: 600; min-width: 0; font-size: .94rem; }
+.fix-choices select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 7px;
+  padding: 6px 10px;
+  border: 1px solid #6485ab;
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface-strong);
+  font: inherit;
+  font-weight: 450;
+}
+.fix-choices select:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+#fix-guide .fix-note { margin: 16px 0; font-size: .94rem; }
+#fix-result { padding-top: 16px; border-top: 1px solid var(--line); }
+#fix-result h3 { margin-top: 0; color: var(--navy); }
+#fix-result li::marker { font-weight: 620; }
