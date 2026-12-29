@@ -109,6 +109,7 @@ summary:focus-visible {
 
 .brand {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.7rem;
   color: #ffffff;
@@ -196,6 +197,7 @@ summary:focus-visible {
 
 .hero h1 {
   max-width: 1000px;
+  text-wrap: balance;
   margin: 1.45rem auto 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
   font-size: 5.65rem;
@@ -503,7 +505,7 @@ summary:focus-visible {
 }
 
 .code-stack span {
-  color: #7b8c93;
+  color: var(--ink-soft);
 }
 
 .code-stack code {
@@ -546,7 +548,7 @@ summary:focus-visible {
 .workflow__number {
   display: block;
   margin-bottom: 2.65rem;
-  color: #8c9ba1;
+  color: var(--ink-soft);
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.78rem;
   font-weight: 700;
@@ -661,7 +663,8 @@ summary:focus-visible {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-size: 0.82rem;
   line-height: 1.7;
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .command-line .prompt {
@@ -745,7 +748,7 @@ summary:focus-visible {
 .bench-diagram__device span,
 .bench-diagram__alias span {
   display: block;
-  color: #65777d;
+  color: var(--ink-soft);
   font-size: 0.7rem;
 }
 
@@ -1199,6 +1202,7 @@ details p {
 }
 
 .prose code {
+  overflow-wrap: anywhere;
   padding: 0.13em 0.35em;
   border-radius: 4px;
   background: #e9edeb;
@@ -1477,6 +1481,10 @@ details p {
 }
 
 @media (max-width: 520px) {
+  :target {
+    scroll-margin-top: 7rem;
+  }
+
   .site-shell {
     width: min(100% - 1.35rem, 480px);
   }
@@ -1517,6 +1525,11 @@ details p {
   }
 
   .hero__facts {
+    gap: 0.25rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .hero__facts span:last-child {
     display: none;
   }
 
@@ -1579,6 +1592,25 @@ details p {
 
   .price-panel strong {
     font-size: 2.85rem;
+  }
+}
+
+@media (max-width: 365px) {
+  .hero__facts {
+    flex-direction: column-reverse;
+  }
+
+  .hero__facts span + span::before {
+    display: none;
+  }
+
+  .site-header__inner {
+    gap: 0.5rem;
+  }
+
+  .site-nav a {
+    padding-inline: 0.3rem;
+    font-size: 0.78rem;
   }
 }
 

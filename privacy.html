@@ -61,23 +61,23 @@
         </nav>
 
         <article class="prose">
-          <p><strong>Last updated:</strong> 17 December 2026.</p>
+          <p><strong>Updated 29 December 2026</strong></p>
           <div class="notice">
             <p>Nothing is sent before the user answers the first-run diagnostics prompt. <strong>Don't Share</strong> is the default choice.</p>
           </div>
 
           <h2 id="device-access">What the app accesses, and why</h2>
           <h3>USB serial devices</h3>
-          <p>USBAlias asks macOS which USB serial devices are attached so it can match them against the rules you create. It reads device names such as product, manufacturer and serial number, plus the current device path such as <code>/dev/cu.usbmodem1234</code>.</p>
+          <p>USBAlias asks macOS which USB devices and serial ports are attached to show connections, play sounds and match serial devices to your rules. It reads device names such as product, manufacturer and serial number, plus the current device path such as <code>/dev/cu.usbmodem1234</code>.</p>
           <p>It does not open, read or write data on the serial device itself. It creates symbolic links to the device path.</p>
 
           <h3>Files you choose</h3>
-          <p>If you choose an aliases folder or a custom sound file, USBAlias remembers that choice so it can keep working after a restart. The app writes only inside the aliases folder you choose and reads only the sound files you choose.</p>
+          <p>If you choose an aliases folder or a custom sound file, USBAlias remembers that choice so it can keep working after a restart. The app creates symbolic links inside the aliases folder you choose and reads only the sound files you choose. If you import an image for Port Pop-ups, the app keeps a local copy in its Application Support folder.</p>
 
           <h2 id="local-data">Application preferences</h2>
-          <p>Rules, sounds and settings are stored locally in the app's own data folder:</p>
+          <p>USBAlias stores settings in local preferences. The app also keeps files on your Mac in its Application Support folder.</p>
           <p><code>~/Library/Application Support/USB Alias/</code></p>
-          <p>For the App Store version, this is inside the app's sandbox container. The data stays on your Mac. Deleting the app and that folder removes it.</p>
+          <p>For the App Store version, this folder is inside the app’s sandbox container. Removing the app and its container removes the local app data. Files in folders you chose outside the container remain there.</p>
 
           <h2 id="diagnostics">Optional anonymous diagnostics</h2>
           <p>On first launch, USBAlias asks whether to share anonymous diagnostics. Nothing is sent before you answer, and <strong>Don't Share</strong> is the default button. You can change the choice later under <strong>Settings > General > Privacy</strong>. An existing explicit choice is preserved when you upgrade.</p>
@@ -97,7 +97,8 @@
             <li>alias names or paths;</li>
             <li>rule names or rule criteria;</li>
             <li>file names or paths;</li>
-            <li>custom sound content or log message text;</li>
+            <li>custom sound content or log message text</li>
+            <li>custom pop-up images, saved port calibration points or device alert preferences</li>
             <li>raw errors, stack traces, contacts, calendar, photos, microphone, camera or browsing data; and</li>
             <li>advertising identifiers, account information or tracking identifiers.</li>
           </ul>
@@ -112,6 +113,8 @@
 
           <h2 id="notifications">Notifications</h2>
           <p>If notifications are enabled, macOS asks for permission and shows alerts locally. Notification content does not leave the Mac.</p>
+          <p>Optional Port Pop-ups use local USB connection events and settings. Imported images are stored in USBAlias Application Support. Port calibration points and popup preferences are stored in local preferences. These settings and images are not uploaded or included in diagnostics.</p>
+          <p>In versions with per-device alert controls, a saved exception includes the device label, a matching identifier and your chime and notification choices. When a serial number is available the alert filter uses a hash of it. A model-wide choice may use a USB vendor and product ID. These preferences stay on your Mac and clearing the exception removes its saved alert entry.</p>
 
           <h2>Sharing</h2>
           <p>Apart from diagnostics you explicitly enable, USBAlias shares nothing with anyone, including the developer.</p>

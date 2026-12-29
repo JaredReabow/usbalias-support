@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>USBAlias - Stable names for USB serial devices on macOS</title>
-  <meta name="description" content="USBAlias gives Arduino, ESP32, RP2040 and other USB serial devices a stable macOS path. Match once, then keep using the same alias in every tool.">
+  <meta name="description" content="USBAlias gives Arduino, ESP32, RP2040 and other USB serial devices a stable macOS path. Use the same alias in your scripts and serial tools.">
   <link rel="canonical" href="https://usbalias.com/">
   <link rel="icon" href="assets/usbalias-icon.png" type="image/png">
   <link rel="stylesheet" href="assets/site.css">
   <meta name="theme-color" content="#071c27">
-  <meta property="og:title" content="USBAlias - Stop chasing /dev/cu.*">
+  <meta property="og:title" content="USBAlias - Name it once. Keep the same path.">
   <meta property="og:description" content="Stable names for USB serial devices on macOS. Available now on the Mac App Store.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://usbalias.com/">
@@ -30,7 +30,7 @@
     "downloadUrl": "https://apps.apple.com/au/app/usbalias/id6785185032?mt=12",
     "offers": {
       "@type": "Offer",
-      "price": "19.99",
+      "price": "10.00",
       "priceCurrency": "AUD",
       "availability": "https://schema.org/InStock"
     }
@@ -59,19 +59,19 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="site-shell hero__inner">
         <p class="hero__status"><span class="status-dot" aria-hidden="true"></span>Available now on the Mac App Store</p>
-        <h1 id="hero-title">Stop chasing <span>/dev/cu.*</span></h1>
-        <p class="hero__lede">USBAlias gives every board, radio and test rig a stable name on macOS. Match the device once, then use the same path in your terminal, scripts and firmware tools.</p>
+        <h1 id="hero-title">Name it once.<br><span>Keep the same path.</span></h1>
+        <p class="hero__lede">Give each USB serial board a familiar name. Copy its path from the Mac menu bar, then use it in your terminal, scripts and firmware tools every time you reconnect.</p>
         <div class="hero__actions">
           <a class="button" href="https://apps.apple.com/au/app/usbalias/id6785185032?mt=12">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.02-1.31-.58-2.45-.58-1.13 0-1.5.56-2.43.6-1.03.04-1.82-.99-2.55-2.16-1.45-2.34-2.1-4.18-1.95-6.03.15-1.93 1.61-3.35 3.34-3.48 1.01-.03 1.96.68 2.57.68.61 0 1.76-.84 2.96-.72.51.02 1.95.2 2.87 1.52-2.58 1.51-2.18 5.04.12 6.09-.51 1.47-1.23 2.89-2.48 4.08zM15.54 5.22c.49-.63.84-1.49.73-2.37-.79.04-1.72.53-2.24 1.13-.47.54-.87 1.42-.75 2.27.86.07 1.77-.43 2.26-1.03z"/></svg>
-            Download on the Mac App Store
+            Get USBAlias for Mac
           </a>
           <a class="button button--secondary" href="#how-it-works">See how it works</a>
         </div>
         <p class="hero__facts">
           <span>macOS 26.5 or later</span>
-          <span>A$19.99 one-time purchase</span>
-          <span>No subscription</span>
+          <span>A$10.00 one-time purchase</span>
+          <span>Mac menu bar app</span>
         </p>
 
         <div class="path-card" aria-label="Example USB alias mapping">
@@ -93,7 +93,7 @@
             <img src="assets/rules.webp" width="2560" height="1600" alt="USBAlias Rules window showing stable aliases for JTAG, XIAO, Android, Quad Serial and ESP32 devices">
           </figure>
           <figcaption class="hero__caption">
-            <strong>Rules stay attached to the device, not the port.</strong>
+            <strong>Your rules follow each matching device.</strong>
             <span>6 rules &middot; 6 connected</span>
           </figcaption>
         </div>
@@ -112,7 +112,7 @@
             <source src="assets/usbalias-usb-preview-1.4.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video>
-          <figcaption>Version 1.4 demonstration. Other device details are obscured. Turn on sound to hear the connection chimes.</figcaption>
+          <figcaption>Recorded with USBAlias 1.4. Turn on sound to hear the chimes. <a href="https://usbalias.com/#demo">Watch the 24-second Mac walkthrough</a>.</figcaption>
         </figure>
       </div>
     </section>
@@ -120,28 +120,28 @@
     <section class="problem" aria-labelledby="problem-title">
       <div class="site-shell">
         <div class="section-heading">
-          <p class="eyebrow">The path problem</p>
-          <h2 id="problem-title">Your board did not change. Its macOS path did.</h2>
-          <p>A device can return as <code>/dev/cu.usbmodem101</code> one minute and something completely different the next. Cold starts, hubs, multiple boards and reconnects all shuffle the names.</p>
+          <p class="eyebrow">A familiar path</p>
+          <h2 id="problem-title">One name, whichever port you use.</h2>
+          <p>macOS can assign a new port when you reconnect a board. USBAlias updates your saved link to point to that port, ready for your next upload.</p>
         </div>
 
-        <div class="comparison" aria-label="Device paths without and with USBAlias">
+        <div class="comparison" aria-label="Mac serial paths and the matching saved aliases">
           <div class="comparison__column">
-            <p class="comparison__label">Without USBAlias</p>
+            <p class="comparison__label">Mac serial path</p>
             <div class="code-stack">
               <div><span>Today</span><code>/dev/cu.usbmodemA4C8F1</code></div>
               <div><span>Reboot</span><code>/dev/cu.usbmodem101</code></div>
               <div><span>Two boards</span><code>/dev/cu.usbmodem1101</code></div>
-              <div><span>Script</span><code>broken port, again</code></div>
+              <div><span>Script</span><code>current Mac port</code></div>
             </div>
           </div>
           <div class="comparison__column">
-            <p class="comparison__label">With USBAlias</p>
+            <p class="comparison__label">Your saved alias</p>
             <div class="code-stack">
               <div><span>Today</span><code>~/Aliases/ESP32_LAB</code></div>
               <div><span>Reboot</span><code>~/Aliases/ESP32_LAB</code></div>
               <div><span>Two boards</span><code>~/Aliases/RP2040_BENCH</code></div>
-              <div><span>Script</span><code>same path, every time</code></div>
+              <div><span>Script</span><code>~/Aliases/ESP32_LAB</code></div>
             </div>
           </div>
         </div>
@@ -151,9 +151,9 @@
     <section class="section section--surface" id="how-it-works" aria-labelledby="workflow-title">
       <div class="site-shell">
         <div class="section-heading">
-          <p class="eyebrow">Match once. Use anywhere.</p>
-          <h2 id="workflow-title">A tiny utility that fixes a very daily workflow.</h2>
-          <p>USBAlias watches your serial devices and maintains the symbolic link while it runs. There is no daemon to configure and no change to your existing firmware tooling.</p>
+          <p class="eyebrow">How it works</p>
+          <h2 id="workflow-title">Three steps to your first alias.</h2>
+          <p>Choose a device, name it and copy the path into a tool that accepts a serial path. USBAlias keeps the link up to date while it runs.</p>
         </div>
 
         <div class="workflow">
@@ -190,13 +190,13 @@
         <div class="section-heading">
           <p class="eyebrow">Made for real hardware work</p>
           <h2 id="use-cases-title">From one board on a desk to a bench full of connected devices.</h2>
-          <p>Serial ports are infrastructure. They should stay stable while you focus on the firmware, test or experiment in front of you.</p>
+          <p>Give each board its own name and switch between flashing firmware, reading logs and running tests.</p>
         </div>
 
         <article class="use-case">
           <div class="use-case__copy">
             <p class="use-case__tag">Firmware and flash tools</p>
-            <h3>Flash the same target without rebuilding your command.</h3>
+            <h3>Reuse your upload command.</h3>
             <p>Use the alias directly with ESP32, Arduino, RP2040 or custom flashing scripts. The board can be unplugged, reconnected or moved to another hub without changing the target path.</p>
             <pre class="command-line"><span class="prompt">$</span> esptool.py --port <span class="path">~/Aliases/ESP32_LAB</span> chip_id
 <span class="prompt">$</span> arduino-cli upload -p <span class="path">~/Aliases/ESP32_LAB</span> .
@@ -217,7 +217,7 @@
           <div class="use-case__copy">
             <p class="use-case__tag">Serial consoles</p>
             <h3>One memorable path for every console session.</h3>
-            <p>Skip the port scan before every <code>screen</code>, <code>picocom</code> or monitor command. Give each radio, development board or controller a name that matches what is actually on your bench.</p>
+            <p>Give each radio, board or controller a name that makes sense on your bench. Use it with <code>screen</code>, <code>picocom</code> or your own serial monitor.</p>
             <pre class="command-line"><span class="prompt">$</span> screen <span class="path">~/Aliases/RADIO_BENCH</span> 115200
 <span class="prompt">$</span> picocom -b 921600 <span class="path">~/Aliases/FLIGHT_LOG</span>
 <span class="prompt">$</span> python monitor.py <span class="path">~/Aliases/SENSOR_RIG</span></pre>
@@ -300,14 +300,14 @@
       <div class="site-shell">
         <div class="section-heading">
           <p class="eyebrow">Small app. Useful details.</p>
-          <h2 id="features-title">Everything needed to keep a serial workflow sane.</h2>
-          <p>The useful parts are visible from the menu bar. The rest stays out of your way.</p>
+          <h2 id="features-title">Your boards at a glance.</h2>
+          <p>Open the USB menu to see connected boards, copy a path or check a rule.</p>
         </div>
 
         <div class="feature-list">
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0z"/><path d="M12 17v4"/></svg></span>
-            <div><h3>Match the device, not the port</h3><p>Product, manufacturer and serial number are all available for matching, with serial as the precise option.</p></div>
+            <div><h3>Identify each board</h3><p>Product, manufacturer and serial number are all available for matching, with serial as the precise option.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.1.1l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.1l-2 2A5 5 0 0 0 12 20l1.1-1.1"/></svg></span>
@@ -327,7 +327,7 @@
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></span>
-            <div><h3>Know when hardware changes</h3><p>Optional notifications and connection sounds keep you informed. Version 1.4 lets you choose connect and disconnect tones by device type, or use one universal pair. A guided tour helps you get started.</p></div>
+            <div><h3>Know when hardware changes</h3><p>Optional notifications and connection sounds keep you informed. Choose tones by device type or use one universal pair. See the <a href="support.html#alerts">alert settings for your version</a>.</p></div>
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m8 9 2 2-2 2M13 15h3"/></svg></span>
@@ -335,7 +335,7 @@
           </article>
           <article class="feature">
             <span class="feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <div><h3>No account. No ads.</h3><p>No sign-in and no tracking. Optional anonymous diagnostics are explained at first launch.</p></div>
+            <div><h3>Your choices stay local</h3><p>Your rules and preferences live on your Mac. You choose whether to share anonymous diagnostics.</p></div>
           </article>
         </div>
       </div>
@@ -359,12 +359,12 @@
         <div class="buy-band__copy">
           <p class="eyebrow">Available now</p>
           <h2 id="buy-title">Give your serial devices names you can remember.</h2>
-          <p>One small Mac App Store purchase for every board, cable and test rig in your workflow. No subscription, no account and no server configuration.</p>
+          <p>Buy once on the Mac App Store and create an alias for each serial device on your bench.</p>
         </div>
         <div class="price-panel">
           <span class="price-panel__label">Mac App Store price</span>
-          <strong>A$19.99</strong>
-          <p>One-time purchase. Australian storefront price shown; other regions may vary.</p>
+          <strong>A$10.00</strong>
+          <p>One-time purchase in Australia. Prices vary by region.</p>
           <a class="button" href="https://apps.apple.com/au/app/usbalias/id6785185032?mt=12">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.02-1.31-.58-2.45-.58-1.13 0-1.5.56-2.43.6-1.03.04-1.82-.99-2.55-2.16-1.45-2.34-2.1-4.18-1.95-6.03.15-1.93 1.61-3.35 3.34-3.48 1.01-.03 1.96.68 2.57.68.61 0 1.76-.84 2.96-.72.51.02 1.95.2 2.87 1.52-2.58 1.51-2.18 5.04.12 6.09-.51 1.47-1.23 2.89-2.48 4.08zM15.54 5.22c.49-.63.84-1.49.73-2.37-.79.04-1.72.53-2.24 1.13-.47.54-.87 1.42-.75 2.27.86.07 1.77-.43 2.26-1.03z"/></svg>
             View on the Mac App Store
@@ -395,11 +395,11 @@
           </details>
           <details>
             <summary>Where are the aliases stored?</summary>
-            <p>In the aliases folder you choose. The App Store version is sandboxed, so it maintains those links inside a folder you grant it access to rather than writing to <code>/tmp</code>.</p>
+            <p>In the folder you choose. The <a href="support.html#aliases-folder">folder guide</a> explains how to move an older rule and keep a familiar path.</p>
           </details>
           <details>
             <summary>Is there a subscription?</summary>
-            <p>No. USBAlias is a one-time Mac App Store purchase. The Australian storefront price is A$19.99; pricing in other regions is set by Apple's storefront pricing.</p>
+            <p>USBAlias is a one-time Mac App Store purchase. The price in Australia is A$10.00. Your local App Store shows your regional price.</p>
           </details>
         </div>
       </div>

@@ -39,7 +39,7 @@
         <div>
           <p class="eyebrow">Help and setup</p>
           <h1>USBAlias support</h1>
-          <p>Everything needed to set up stable device names, repair an older path and understand how the app handles your data.</p>
+          <p>Name your first USB board, choose your alerts and keep your favourite serial paths working.</p>
         </div>
         <span class="page-hero__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.7 2c-.9.6-1.4 1.1-1.4 2"/><path d="M12 17h.01"/></svg>
@@ -53,6 +53,7 @@
           <p>On this page</p>
           <a href="#getting-started">Getting started</a>
           <a href="#aliases-folder">Aliases folder</a>
+          <a href="#alerts">Sounds and alerts</a>
           <a href="#common-fixes">Common fixes</a>
           <a href="#diagnostics">Diagnostics and privacy</a>
           <a href="#contact">Contact</a>
@@ -69,14 +70,31 @@
             <li>Connect the USB serial device you want to name.</li>
             <li>Open USBAlias and choose <strong>Rules</strong>, then <strong>Add Rule</strong>.</li>
             <li>Select the attached device. USBAlias fills in its product, manufacturer and serial number.</li>
-            <li>Give the rule an alias such as <code>ESP32_LAB</code>, then save it.</li>
-            <li>Use the alias in your terminal, IDE or script instead of the changing <code>/dev/cu.*</code> path.</li>
+            <li>Choose an aliases folder and enter a short name like <code>flight</code>. Check the full path and save your rule.</li>
+            <li>Copy the alias from the menu bar. Paste it into a terminal, IDE or script that accepts a serial path. Start a new session with that alias after reconnecting.</li>
           </ol>
           <p>For two identical boards, match on serial number. Product and manufacturer matching is useful when any board of a particular model should share one alias.</p>
 
           <h2 id="aliases-folder">Where aliases are stored</h2>
-          <p>Open <strong>Settings > General > Aliases</strong> to see the folder used by your rules. The App Store version is sandboxed, so it maintains links in a folder you explicitly choose. Older rules may still refer to a path that was configured before sandboxing.</p>
-          <p>If a script expects an old <code>/tmp/...</code> path, use the supported shim option in Settings to recreate those paths as links into the managed aliases folder.</p>
+          <p>Open <strong>Settings → General → Aliases</strong> and select <strong>Choose Folder…</strong> to set the default for new rules. Existing rules keep their own locations. To restore access to a folder, choose the same folder again.</p>
+          <p>If an older script uses a <code>/tmp/</code> path, see <a href="#legacy-links">how to keep that path</a>.</p>
+
+          <h2 id="alerts">Sounds and alerts</h2>
+          <p>In <strong>Settings → General</strong>, turn on <strong>Sounds</strong>. Choose one pair of connect and disconnect sounds for every device or select a different pair for each device type. Use <strong>Test</strong> to hear your choice.</p>
+          <p>For banners, enable notifications in USBAlias and allow them under <strong>System Settings → Notifications → USBAlias</strong>.</p>
+          <div class="notice"><p><strong>For USBAlias 1.5 and later</strong> · The following steps apply if you have the <strong>Alerts</strong> and <strong>Port Pop-ups</strong> tabs. Version 1.4 uses the sound and notification controls in General.</p></div>
+          <h3>Set a chime or notification for a device</h3>
+          <p>Open <strong>Settings → Alerts</strong>. Choose a default for each column, then change individual devices. For example, turn on your controller’s chime and turn off your keyboard’s chime. The Notification column controls banners and port pop-ups.</p>
+          <p>A serial number lets the choice follow one device. Identical units with the same USB ID and no serial number share the setting. Several quick connections or disconnections can play one chime and a short bell.</p>
+          <h3>Mark the socket on your Mac</h3>
+          <ol>
+            <li>Connect a device and select it in <strong>Settings → Port Pop-ups</strong>.</li>
+            <li>Choose <strong>Calibrate This Port</strong> and mark the socket on the illustration or a picture you import.</li>
+            <li>Save your map, enable <strong>Show Port Pop-ups</strong> and reconnect at that socket.</li>
+          </ol>
+          <p>The pointer follows the Mac model and the USB location reported by macOS. A device that reports no location cannot be mapped. Some docks identify themselves as hubs.</p>
+          <h3>Check the device count</h3>
+          <p>The number beside the USB icon includes detected hubs and devices without serial ports. It appears by default. To hide it, turn off <strong>Show USB device count in the menu bar</strong> in <strong>Settings → General</strong>.</p>
 
           <h2 id="common-fixes">Common fixes</h2>
           <div class="faq-list">
@@ -84,13 +102,15 @@
               <summary>My alias is not updating when I reconnect the device</summary>
               <p>Confirm USBAlias is running in the menu bar. Open the Log and check that the device is detected and matched. If it is a new model or serial number, update the rule criteria.</p>
             </details>
-            <details>
-              <summary>A /tmp path stopped working</summary>
-              <p>The sandboxed App Store version cannot write directly to <code>/tmp</code>. Choose an aliases folder and use the shim option in Settings if existing tools still need the old path.</p>
+            <details id="legacy-links">
+              <summary>How do I keep an older /tmp path working?</summary>
+              <p>In <strong>Settings → General → Aliases</strong>, choose a folder outside <code>/tmp</code> and move the listed rules there. You can now copy the new path into your tools.</p>
+              <p>To keep using the old path, expand <strong>Legacy /tmp links</strong>. Choose <strong>Copy Script</strong>, review the commands and run them in Terminal. The script creates links to the new folder and leaves existing items in place.</p>
             </details>
             <details>
-              <summary>Notifications or sounds are not appearing</summary>
-              <p>Check the toggles under <strong>Settings > General</strong>. For notifications, also check <strong>System Settings > Notifications > USBAlias</strong> and confirm alerts are allowed.</p>
+              <summary>How do I restore notifications or sounds?</summary>
+              <p>In version 1.4, check the notification switches in USBAlias and System Settings. In version 1.5 or later, open <strong>Settings → General</strong>, turn on notifications and choose <strong>Repair Notification Access…</strong> to open macOS notification settings. Allow notifications for USBAlias, then return to the app and choose <strong>Check Again</strong>.</p>
+              <p>For chimes, enable <strong>Sounds</strong> and use <strong>Test</strong> beside your chosen sound. If you moved a custom sound file, select it again. In versions with <strong>Alerts</strong>, check the device’s row too.</p>
             </details>
             <details>
               <summary>How should I match a specific board?</summary>
